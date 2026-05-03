@@ -1,0 +1,82 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@400;600&display=swap');
+
+:root {
+  --neon-cyan: #00ffff;
+  --neon-magenta: #ff00ff;
+  --bg-dark: #050509;
+  --glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --font-main: 'Montserrat', sans-serif;
+  --font-heading: 'Syncopate', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: white;
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  /* Degradado animado de fondo */
+  background: radial-gradient(circle at 10% 10%, rgba(0, 255, 255, 0.15), transparent 40%),
+              radial-gradient(circle at 90% 90%, rgba(255, 0, 255, 0.15), transparent 40%),
+              #050509;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(to right, var(--neon-cyan), var(--neon-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Efecto Glassmorphism para tarjetas */
+.song-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px); /* Desenfoque de vidrio */
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 15px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Brillo de Neón al pasar el mouse */
+.song-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.song-card img {
+  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* Estilo para los inputs (Barra de búsqueda) */
+input[type="text"] {
+  background: var(--glass);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--border-glass);
+  color: white;
+  font-family: var(--font-main);
+  border-radius: 50px;
+  padding: 15px 25px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--neon-magenta);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
